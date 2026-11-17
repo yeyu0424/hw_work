@@ -20,3 +20,5 @@ OpenCode配置文件示例：
   - 现状：检视结束写报告时，模型按 `runtime-src/resources/references/common-check-guide.md` "## 报告"一节的模板，把完整报告 JSON 内嵌到 PowerShell here-string 命令中，通过 `co-review.exe _write-report --run-dir "<run_dir>"` 从标准输入提交，由 `runtime-src/scripts/report_writer.py` 做结构校验并原子写入。
   - 问题：报告 JSON 过长（findings 多、中文 impact 长）时超出命令行长度/工具输入限制，命令直接失败。
   - 目标：删除 write_report 阶段。模型生成完整报告 JSON 后，直接用 write_file 工具写入 Prepare 返回的 report_path，不再调用 `_write-report`，不再把 JSON 拼进任何命令。
+  
+  co-review/checkers目录下文件的文件名太长，操作这些文件时会遇到路径过长的问题（超出windows平台260的限制），操作这些文件时加上限制，方案参考input_recording.py中atomic_bytes的判断方法
