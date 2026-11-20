@@ -22,3 +22,14 @@ OpenCode配置文件示例：
   - 目标：删除 write_report 阶段。模型生成完整报告 JSON 后，直接用 write_file 工具写入 Prepare 返回的 report_path，不再调用 `_write-report`，不再把 JSON 拼进任何命令。
   
   co-review/checkers目录下文件的文件名太长，操作这些文件时会遇到路径过长的问题（超出windows平台260的限制），操作这些文件时加上限制，方案参考input_recording.py中atomic_bytes的判断方法
+  
+  
+  张博 你好 跟你同步下我这边的测试情况
+
+我用合作项目扫描开源鸿蒙组件，在如下项目中提了issue
+https://gitcode.com/openharmony/applications_camera
+https://gitcode.com/openharmony/applications_clock
+https://gitcode.com/openharmony/applications_photos
+
+其中photos组件中下面的这个issue，开发者认可并修复了
+https://gitcode.com/openharmony/applications_photos/issues/804
