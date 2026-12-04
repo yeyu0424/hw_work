@@ -1,2 +1,0 @@
-
-co-review-store.py工作流中organizer节点返回json数据格式错误时，后续节点无法进行，将organizer节点迁移至repaired节点中实现自动重试
