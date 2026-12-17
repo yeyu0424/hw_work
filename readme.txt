@@ -19,3 +19,17 @@
 	https://agent.huawei.com/ai/skills/co-review?tab=readme
 	install流程
 	skill目录介绍
+	
+	
+1.修改第一页和第二页内容，重点突出以下AI检视痛点
+	传统代码检视中，reviewer 可通过提问向 commiter 确认业务信息，避免基于假设判断；而 AI 检视会猜测或默认部分事实，容易产生误报。
+	reviewer 能记住已确认的业务信息并在后续检视中复用，AI 则缺乏记忆，无法记录和延续这些业务信息。
+
+2.使用下面的用例替换第四页和第五页中的用例（注意信息安全问题，必要的话可对函数名及参数名做脱敏处理）
+	startFlinkJob 经 ShellUtils.execute(false，0，command) 启动 flink作业，shouldCheck=false 显式关闭了 ShellUtils的命令字符校验；
+	命令由插件名、实例名、版本、jar 路径及 getFlinkConfigParams生成的运行参数(name，value)拼装（name 仅强制 -y 前缀，value 完全不校验），这些内容来自 plugin.xml 与plugin_run_param_config.json（后者可经/servhdp/v1/hdp-config-changed/plugin_run_param_config 在运行时更新）。执行流程Builder 拼接 argv、无 shell 解释，且参数名强制 -y 前缀、取值被 flink CLI当作选项值消费。以上场景中，是否可以将这些插件运行参数配置（plugin.xml 与plugin_run_param_config.json的内容）当作可信输入使用需要用户确认，这里确认的是配置内容的可信性，包括管理面填写或系统下发的内容是否满足预期约束，这些信息直接决定了当前场景是否存在命令注入风险
+
+3.去除第九页中的第二张图片
+	第二张图片删除
+	第三张字幕改为”影响告警合理性的关键信息，先从知识库加载，没有的话，向用户确认“
+	第四张字幕改为”确认告警信息展示，总结用户反馈信息写入知识库，以便后续检视时使用”
