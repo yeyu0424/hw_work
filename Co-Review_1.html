@@ -272,20 +272,20 @@ mark { display:inline-block; background:var(--lime); color:#101608; border-radiu
         <a href="#p2" aria-label="下一页">›</a>
       </span>
     </header>
-    <h1>业务信息不全，<span class="coral">先问还是先猜？</span></h1>
+    <h3>代码检视缺少业务信息场景中，<span class="coral">先澄清再判断 OR 通过假设给结论？</span></h3>
     <div class="grid">
       <div>
         <h3 class="lime"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#person"/></svg>人工检视</h3>
-        <div class="box"><div class="label lime">检视人</div>配置信息是否可信？</div>
+        <div class="box"><div class="label lime">检视人</div>配置文件内容是否可信？</div>
         <div class="box reply"><div class="label purple">代码提交者</div>不可信，普通用户可修改。</div>
       </div>
       <div>
         <h3 class="coral"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#bot"/></svg>AI 检视</h3>
-        <div class="box assume"><div class="label coral">未经确认的假设</div>配置信息仅限管理员修改，内容可信。</div>
+        <div class="box assume"><div class="label coral">未经确认的假设</div>配置文件仅限管理员修改，内容可信。</div>
         <div class="box row risk"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#warn"/></svg><div><div class="label">漏报</div>普通用户可修改配置，存在风险</div></div>
       </div>
     </div>
-    <footer class="caption">在业务信息不全的情况下，如何检视代码呢？靠猜，容易漏报。</footer>
+    <footer class="caption">缺少业务信息时，如何检视代码呢？假设的信息可能导致漏报。</footer>
     <nav aria-label="跳转到指定页">
       <a href="#p1" title="1 · 缺少确认  /  示例" aria-current="page"></a>
       <a href="#p2" title="2 · 缺少记忆  /  示例" ></a>
@@ -318,16 +318,16 @@ mark { display:inline-block; background:var(--lime); color:#101608; border-radiu
       <div>
         <div class="mono dim">NEXT REVIEW</div>
         <h2>下一次检视</h2>
-        <h1>AI 检视 <span class="coral">没记住<br>上次的回答。</span></h1>
+        <h1>AI 检视 <span class="coral">不记得<br>上次的回答。</span></h1>
       </div>
       <div>
         <h3 class="lime"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#person"/></svg>人工检视</h3>
-        <div class="box"><div class="label lime"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#tick"/></svg>记得上次确认的结论</div>配置文件内容不可信。</div>
+        <div class="box"><div class="label lime"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#tick"/></svg>记得上次确认的信息</div>配置文件内容不可信。</div>
         <h3 class="coral"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#bot"/></svg>AI 检视</h3>
-        <div class="box assume"><div class="label coral"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#missing"/></svg>没有上轮记忆</div>配置文件中内容是否可信？</div>
+        <div class="box assume"><div class="label coral"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#missing"/></svg>没有上轮记忆</div>配置文件内容是否可信？</div>
       </div>
     </div>
-    <footer class="caption">配置文件内容不可信。AI 没记住，又问了一遍。</footer>
+    <footer class="caption">配置文件内容不可信。AI 没记住，重复提问。</footer>
     <nav aria-label="跳转到指定页">
       <a href="#p1" title="1 · 缺少确认  /  示例" class="past"></a>
       <a href="#p2" title="2 · 缺少记忆  /  示例" aria-current="page"></a>

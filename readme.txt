@@ -40,3 +40,88 @@
 	支持按全仓、文件、补丁、commit、区间、工作区变化六种范围进行检视。
 	对于影响告警合理性的关键信息，优先从知识库加载；若知识库中不存在，则向用户确认。
 	展示已确认的告警信息，并将用户反馈总结后写入知识库，供后续检视复用。
+	
+	
+<section id="p1" data-start="0" aria-label="1 · 缺少确认  /  示例">
+  <article class="slide compare warm">
+    <header>
+      <span class="brand"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#logo"/></svg>Co-Review</span>
+      缺少确认  /  示例
+      <span class="counter mono">
+        
+        01 / 12
+        <a href="#p2" aria-label="下一页">›</a>
+      </span>
+    </header>
+    <h3>代码检视缺少业务信息场景中，<span class="coral">先澄清再判断 OR 通过假设给结论？</span></h3>
+    <div class="grid">
+      <div>
+        <h3 class="lime"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#person"/></svg>人工检视</h3>
+        <div class="box"><div class="label lime">检视人</div>配置文件内容是否可信？</div>
+        <div class="box reply"><div class="label purple">代码提交者</div>不可信，普通用户可修改。</div>
+      </div>
+      <div>
+        <h3 class="coral"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#bot"/></svg>AI 检视</h3>
+        <div class="box assume"><div class="label coral">未经确认的假设</div>配置文件仅限管理员修改，内容可信。</div>
+        <div class="box row risk"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#warn"/></svg><div><div class="label">漏报</div>普通用户可修改配置，存在风险</div></div>
+      </div>
+    </div>
+    <footer class="caption">缺少业务信息时，如何检视代码呢？假设的信息可能导致漏报。</footer>
+    <nav aria-label="跳转到指定页">
+      <a href="#p1" title="1 · 缺少确认  /  示例" aria-current="page"></a>
+      <a href="#p2" title="2 · 缺少记忆  /  示例" ></a>
+      <a href="#p3" title="3 · 代码检视" ></a>
+      <a href="#p4" title="4 · 及时确认  /  示例" ></a>
+      <a href="#p5" title="5 · 经验复用  /  示例" ></a>
+      <a href="#p6" title="6 · 内置规则" ></a>
+      <a href="#p7" title="7 · 技能目录" ></a>
+      <a href="#p8" title="8 · 安装流程" ></a>
+      <a href="#p9" title="9 · 检视范围" ></a>
+      <a href="#p10" title="10 · 知识库与问答" ></a>
+      <a href="#p11" title="11 · 告警与反馈" ></a>
+      <a href="#p12" title="12 · 开始检视" ></a>
+    </nav>
+  </article>
+</section>
+
+<section id="p2" data-start="5.5" aria-label="2 · 缺少记忆  /  示例">
+  <article class="slide repeat warm">
+    <header>
+      <span class="brand"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#logo"/></svg>Co-Review</span>
+      缺少记忆  /  示例
+      <span class="counter mono">
+        <a href="#p1" aria-label="上一页">‹</a>
+        02 / 12
+        <a href="#p3" aria-label="下一页">›</a>
+      </span>
+    </header>
+    <div class="grid body">
+      <div>
+        <div class="mono dim">NEXT REVIEW</div>
+        <h2>下一次检视</h2>
+        <h1>AI 检视 <span class="coral">不记得<br>上次的回答。</span></h1>
+      </div>
+      <div>
+        <h3 class="lime"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#person"/></svg>人工检视</h3>
+        <div class="box"><div class="label lime"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#tick"/></svg>记得上次确认的信息</div>配置文件内容不可信。</div>
+        <h3 class="coral"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#bot"/></svg>AI 检视</h3>
+        <div class="box assume"><div class="label coral"><svg aria-hidden="true" class="" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#missing"/></svg>没有上轮记忆</div>配置文件内容是否可信？</div>
+      </div>
+    </div>
+    <footer class="caption">配置文件内容不可信。AI 没记住，重复提问。</footer>
+    <nav aria-label="跳转到指定页">
+      <a href="#p1" title="1 · 缺少确认  /  示例" class="past"></a>
+      <a href="#p2" title="2 · 缺少记忆  /  示例" aria-current="page"></a>
+      <a href="#p3" title="3 · 代码检视" ></a>
+      <a href="#p4" title="4 · 及时确认  /  示例" ></a>
+      <a href="#p5" title="5 · 经验复用  /  示例" ></a>
+      <a href="#p6" title="6 · 内置规则" ></a>
+      <a href="#p7" title="7 · 技能目录" ></a>
+      <a href="#p8" title="8 · 安装流程" ></a>
+      <a href="#p9" title="9 · 检视范围" ></a>
+      <a href="#p10" title="10 · 知识库与问答" ></a>
+      <a href="#p11" title="11 · 告警与反馈" ></a>
+      <a href="#p12" title="12 · 开始检视" ></a>
+    </nav>
+  </article>
+</section>
