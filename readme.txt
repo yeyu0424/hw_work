@@ -1,3 +1,42 @@
+
+## 新增接口 POST /feedback —— 接受反馈数据触发数据更新
+
+请求示例：
+```json
+{"download_url": "https://s3-kp-pek-gen.hics.huawei.com/codedefect/ca_docker/codeinsight/20261215144532-c4bbadde/artifacts.tar.gz"}
+```
+
+按以下顺序处理：
+
+1. 校验参数。
+	参数格式必须满足示例中的形式才允许下载，
+
+2. 在下载前以非阻塞方式尝试取得全局任务锁。互斥范围覆盖下载、解压、目录发布、脚本启动直至脚本退出。已有任务时立即返回 HTTP 200 和 '任务正在处理中'，不重复下载、不修改目录、不排队。此检查优先于同名目录检查。
+
+3.取得锁后检查目录`../feedback/<MM-DD>`(`MM-DD`按服务器本地日期生成，后续跨午夜也不重新计算)是否存在。
+	若已存在，返回 HTTP 200 和 `version_exists`，不覆盖、不再次启动。存在目录不表示上次更新成功。
+	若不存在，创建目录，执行后续流程。
+
+4. 在独立临时工作区下载并解压，避免阻塞其他请求和健康检查。按文件内容识别 zip、tar.gz、tgz，不依赖 URL 后缀。
+   - 解压只允许普通文件和目录，拒绝绝对路径、路径穿越、符号链接、硬链接、设备文件、重复或冲突路径、空包和损坏的包，不执行包内文件。
+   - 若解压结果只有一个顶层目录，取其内容作为版本根目录；否则保留全部顶层条目。完整校验成功后，将整理好的目录原子移入 `../feedback/<MM-DD>`，不得覆盖既有目录。无论成功或失败，都清理本次临时文件。
+
+5. 以 `../bench-data-evo` 为子进程工作目录，使用服务的 Python 解释器及参数列表启动下列命令。
+```sh
+python3 main.py update \
+  --source-dir ../feedback \
+  --update-version 12-24 \
+  --target-dir ../vul \
+  --tolerant --agent icode \
+  --docker-build-arg https_proxy="$https_proxy" \
+  --docker-build-arg http_proxy="$http_proxy" \
+  --docker-build-arg no_proxy="$no_proxy"
+```
+
+6.第5步中的任务启动后即返回 HTTP 200，无需等待任务完成
+
+
+
 # 任务：用 Python 实现 Linux 平台的 HTTP 数据同步服务
 
 ## 目标与边界
